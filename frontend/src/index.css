@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+
+/*
+  eGram Swaraj–inspired palette (MoPR / rural e-governance):
+  saffron-forward primary, forest green secondary, warm paper-like canvas.
+  Tailwind `blue-*` utilities are remapped to saffron/orange so existing
+  components pick up the look without rewriting every class.
+*/
+@theme {
+  /* Saffron / orange (maps to former blue scale in UI) */
+  --color-blue-50: #fff7ed;
+  --color-blue-100: #ffedd5;
+  --color-blue-200: #fed7aa;
+  --color-blue-300: #fdba74;
+  --color-blue-400: #fb923c;
+  --color-blue-500: #f97316;
+  --color-blue-600: #ea580c;
+  --color-blue-700: #c2410c;
+  --color-blue-800: #9a3412;
+  --color-blue-900: #7c2d12;
+  --color-blue-950: #431407;
+
+  /* Deeper “gram panchayat” green for accents & Marathi toggle */
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #86efac;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+  --color-green-950: #052e16;
+}
+
+/* Base styles for a modern, accessible government service portal */
+:root {
+  color-scheme: light;
+  --portal-canvas: #f2f4ef;
+  --portal-ink: #1c1917;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Noto Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans Devanagari', 'Liberation Sans', sans-serif;
+  background: var(--portal-canvas);
+  color: var(--portal-ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Make focus visible for keyboard + senior-friendly accessibility */
+:focus-visible {
+  outline: 3px solid rgba(234, 88, 12, 0.4);
+  outline-offset: 2px;
+}
+
+/* Ensure toast container doesn't get hidden by layout */
+.Toastify__toast-container {
+  z-index: 60;
+}
+
+/* Marathi copy keeps cleaner glyph rendering and baseline alignment */
+.marathi-text {
+  font-family: 'Noto Sans Devanagari', 'Noto Sans', 'Mangal', sans-serif;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+/* Theme-safe border enhancement for card-like panels */
+[class*='rounded-3xl'][class*='ring-1'],
+[class*='rounded-2xl'][class*='ring-1'][class*='bg-white'] {
+  border: 1px solid rgba(251, 146, 60, 0.22);
+}
+
+@layer utilities {
+  .bg-portal-canvas {
+    background-color: var(--portal-canvas);
+  }
+}
+
+/* Home feature boxes: subtle animated gradient + hover */
+@keyframes featureGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.feature-grid {
+  width: 100%;
+  max-width: 560px;
+}
+
+.feature-box {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 92px; /* equal height for 2x2 layout */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  padding: 14px 16px; /* fallback for cases where Tailwind class merges */
+  border-radius: 14px;
+
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+  transform: translateZ(0);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(234, 88, 12, 0.18),
+    rgba(240, 253, 244, 0.88),
+    rgba(22, 101, 52, 0.16)
+  );
+  background-size: 220% 220%;
+  animation: featureGradientShift 9s ease-in-out infinite;
+  z-index: 0;
+}
+
+.feature-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+.feature-box:hover {
+  transform: scale(1.05);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.10);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-box::before {
+    animation: none;
+  }
+}

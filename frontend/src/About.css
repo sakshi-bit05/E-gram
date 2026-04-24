@@ -1,0 +1,255 @@
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll Reveal */
+@keyframes scrollReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Infinite Scroll animation */
+@keyframes infiniteScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.about-page {
+  min-height: 100vh;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.background-overlay {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('/g2.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.25; /* Subtle background as requested (30%ish visual) */
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Optional: Subtle animated background shapes */
+.about-page::before {
+  content: "";
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(234, 88, 12, 0.05) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: 0;
+}
+
+.about-page::after {
+  content: "";
+  position: absolute;
+  bottom: -10%;
+  left: -5%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(30, 64, 175, 0.05) 0%, transparent 70%);
+  filter: blur(40px);
+  z-index: 0;
+}
+
+/* Profile Section */
+.profile-section {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto 100px;
+}
+
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+}
+
+.image-wrapper {
+  margin-bottom: 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  padding: 5px;
+  background: white;
+}
+
+.circular-image {
+  width: 220px; /* Increased from 180px */
+  height: 220px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.name-highlight {
+  background: #ffffff;
+  padding: 10px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #ea580c; /* Contrasting highlight color */
+  transition: all 0.3s ease;
+}
+
+.profile-card:hover .name-highlight {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border-left-width: 8px;
+}
+
+.marathi-name {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #1e293b;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Slider Section */
+.slider-section {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 40px 0;
+  animation: scrollReveal 1s ease-out 0.4s both;
+}
+
+.slider-container {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+}
+
+.slider-track {
+  display: flex;
+  width: max-content;
+  animation: infiniteScroll 25s linear infinite;
+  gap: 30px;
+}
+
+.slide {
+  flex-shrink: 0;
+}
+
+.slide img {
+  width: 400px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 4px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  filter: brightness(0.95);
+  transition: all 0.3s ease;
+}
+
+.slide img:hover {
+  filter: brightness(1);
+  transform: scale(1.02);
+}
+
+/* Responsive Layout */
+@media (max-width: 1024px) {
+  .profile-container {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-page {
+    padding: 100px 20px 60px;
+  }
+
+  .profile-container {
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+  }
+
+  .circular-image {
+    width: 200px;
+    height: 200px;
+  }
+
+  .name-highlight {
+    padding: 8px 16px;
+  }
+
+  .marathi-name {
+    font-size: 1rem;
+  }
+
+  .slider-section {
+    padding: 30px 0;
+  }
+
+  .slider-track {
+    animation-duration: 20s;
+    gap: 20px;
+  }
+
+  .slide img {
+    width: 280px;
+    height: 180px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-page {
+    padding: 80px 15px 40px;
+  }
+
+  .circular-image {
+    width: 160px;
+    height: 160px;
+  }
+  
+  .slide img {
+    width: 240px;
+    height: 150px;
+  }
+}
